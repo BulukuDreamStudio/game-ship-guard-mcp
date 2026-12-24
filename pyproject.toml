@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "game-ship-guard-mcp"
-version = "0.1.1"
+version = "0.1.3"
 description = "Local MCP server that audits HTML5 game builds (broken links, size limits, junk files), packs a clean zip, and returns a commercial-quality checklist."
 readme = "README.md"
 requires-python = ">=3.10"

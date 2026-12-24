@@ -1,5 +1,7 @@
 # game-ship-guard-mcp
 
+<!-- mcp-name: io.github.BulukuDreamStudio/game-ship-guard-mcp -->
+
 给 AI 客户端（Claude Desktop / Cursor）用的本地 MCP 服务。游戏上传平台前先体检一遍，再打成干净 zip。
 
 三个工具：
