@@ -1,0 +1,166 @@
+已连接：game-ship-guard-mcp 1.30.0
+工具列表：
+  - audit_game_build: 体检一个本地 HTML5 游戏目录：index.html、本地断链、体积上限、垃圾档。
+  - package_game_zip: 把游戏目录打成干净 zip：自动排除 .git / node_modules / .DS_Store 等垃圾档。
+  - get_commercial_quality_checklist: 返回商业级 HTML5 游戏自检清单（视觉排版 / 音效反馈 / 跨装置操作）。
+
+===== 1) audit_game_build(默认平台 default，20MB) =====
+{
+  "ok": false,
+  "platform": "default",
+  "total_size_mb": 21.97,
+  "max_limit_mb": 20,
+  "platform_notes": "通用档：本工具按 20MB 上限检查。没指定平台、或者要自托管时用这一档。 平台规则随时会调整，最终以上传平台的官方文档为准。",
+  "issues": [
+    "断链：assets/missing-boss.png（index.html 第 21 行引用了它，文件不存在）",
+    "总大小 21.97MB 超过 default 上限 20MB，超出 1.97MB。先压图片（转 WebP、降分辨率）、音频（降码率、换 ogg/m4a）、删没用的素材。"
+  ],
+  "warnings": [
+    "发现 .git/（2 个文件，0.0MB）：不是游戏内容，package_game_zip 会自动排除，别手动压缩上传。",
+    "发现 .vscode/（1 个文件，0.0MB）：不是游戏内容，package_game_zip 会自动排除，别手动压缩上传。",
+    "发现 __pycache__/（1 个文件，0.0MB）：不是游戏内容，package_game_zip 会自动排除，别手动压缩上传。",
+    "发现 node_modules/（3 个文件，0.0MB）：不是游戏内容，package_game_zip 会自动排除，别手动压缩上传。",
+    "发现 .DS_Store（1 个文件，0.0MB）：不是游戏内容，package_game_zip 会自动排除，别手动压缩上传。",
+    "发现 .env（28 字节）：可能写着密钥。打包时会自动排除，同时确认 index.html / js 里没有硬编码的 key。"
+  ]
+}
+
+===== 2) audit_game_build(target_platform=crazygames，250MB) =====
+{
+  "ok": false,
+  "platform": "crazygames",
+  "total_size_mb": 21.97,
+  "max_limit_mb": 250,
+  "platform_notes": "本工具按 250MB 上限检查。体积合规只是第一关，审核还会看加载速度和首屏体验。 平台规则随时会调整，最终以上传平台的官方文档为准。",
+  "issues": [
+    "断链：assets/missing-boss.png（index.html 第 21 行引用了它，文件不存在）"
+  ],
+  "warnings": [
+    "发现 .git/（2 个文件，0.0MB）：不是游戏内容，package_game_zip 会自动排除，别手动压缩上传。",
+    "发现 .vscode/（1 个文件，0.0MB）：不是游戏内容，package_game_zip 会自动排除，别手动压缩上传。",
+    "发现 __pycache__/（1 个文件，0.0MB）：不是游戏内容，package_game_zip 会自动排除，别手动压缩上传。",
+    "发现 node_modules/（3 个文件，0.0MB）：不是游戏内容，package_game_zip 会自动排除，别手动压缩上传。",
+    "发现 .DS_Store（1 个文件，0.0MB）：不是游戏内容，package_game_zip 会自动排除，别手动压缩上传。",
+    "发现 .env（28 字节）：可能写着密钥。打包时会自动排除，同时确认 index.html / js 里没有硬编码的 key。"
+  ]
+}
+
+===== 3) package_game_zip -> test/out/star-harbor.zip =====
+{
+  "ok": true,
+  "output_zip": "/Users/jimmy/game-ship-guard-mcp/test/out/star-harbor.zip",
+  "files_packed": 7,
+  "zip_size_kb": 156.1
+}
+
+===== 4) 解压核对 zip 内容 =====
+zip 内条目 7 个：
+  index.html
+  assets/background.png
+  assets/bgm.wav
+  assets/icon.png
+  assets/sprites.png
+  css/style.css
+  js/game.js
+垃圾档残留：无
+index.html 在根目录：True
+解压后总大小：21.97MB
+
+===== 5) audit_game_build(解压出来的那份，验证包是干净的) =====
+{
+  "ok": false,
+  "platform": "default",
+  "total_size_mb": 21.97,
+  "max_limit_mb": 20,
+  "platform_notes": "通用档：本工具按 20MB 上限检查。没指定平台、或者要自托管时用这一档。 平台规则随时会调整，最终以上传平台的官方文档为准。",
+  "issues": [
+    "断链：assets/missing-boss.png（index.html 第 21 行引用了它，文件不存在）",
+    "总大小 21.97MB 超过 default 上限 20MB，超出 1.97MB。先压图片（转 WebP、降分辨率）、音频（降码率、换 ogg/m4a）、删没用的素材。"
+  ],
+  "warnings": []
+}
+
+===== 6) audit_game_build(干净对照包，应该 ok = true) =====
+{
+  "ok": true,
+  "platform": "default",
+  "total_size_mb": 0.69,
+  "max_limit_mb": 20,
+  "platform_notes": "通用档：本工具按 20MB 上限检查。没指定平台、或者要自托管时用这一档。 平台规则随时会调整，最终以上传平台的官方文档为准。",
+  "issues": [],
+  "warnings": [
+    "index.html 里 4 个本地引用全部能找到对应文件。"
+  ]
+}
+
+===== 7) audit_game_build(目录里没有 index.html) =====
+{
+  "ok": false,
+  "platform": "default",
+  "total_size_mb": 0.0,
+  "max_limit_mb": 20,
+  "platform_notes": "通用档：本工具按 20MB 上限检查。没指定平台、或者要自托管时用这一档。 平台规则随时会调整，最终以上传平台的官方文档为准。",
+  "issues": [
+    "根目录没有 index.html：上传平台要求入口文件必须在项目根目录。"
+  ],
+  "warnings": []
+}
+
+===== 8) 错误路径：project_dir 不存在 =====
+[工具返回错误]
+Error executing tool audit_game_build: project_dir 不存在或不是目录：/tmp/not-a-game
+
+===== 9) 错误路径：target_platform 写错 =====
+[工具返回错误]
+Error executing tool audit_game_build: 不认识的 target_platform: 'steam'。可用值：default, itch.io, crazygames, poki
+
+===== 10) get_commercial_quality_checklist() =====
+# 商业级 HTML5 游戏自检清单
+
+三项都要过才算能发。每一条都能当场验证，不能靠“感觉差不多”。
+
+## 一、视觉排版
+
+- [ ] 1. 首屏 3 秒内看得懂这是什么游戏、要按哪里开始。
+- [ ] 2. 美术是真正的素材（图、精灵图、矢量），不是 emoji 或纯 CSS 色块凑数。
+- [ ] 3. 手机竖屏不留黑边、不 letterbox；关键按钮不被刘海和圆角切掉。
+- [ ] 4. UI 字号在 6 寸屏上不用眯眼，重要数字（分数、血量、金币）一眼能读。
+- [ ] 5. 同一屏里不超过 3 种主色，按钮、提示、危险状态颜色不互相打架。
+- [ ] 6. 动画有过渡（缓动、缩放、粒子），不是整张贴图硬摇晃或翻牌。
+- [ ] 7. 加载时有进度或动画，不是白屏干等。
+- [ ] 8. 像素/矢量风格全游戏统一，不混用两套画风。
+- [ ] 9. 文字排版对齐、留白一致；没有文字压到边缘、没有截断。
+- [ ] 10. 截图放商店页也拿得出手：至少一张能当封面的画面。
+
+## 二、音效反馈
+
+- [ ] 1. 有 BGM，并且能循环不断层。
+- [ ] 2. 关键动作都有音效：点击、发射、命中、得分、失败、通关。
+- [ ] 3. 音效和画面对得上（同帧或差 1 帧内），不能延迟半秒才响。
+- [ ] 4. 移动端第一次点击后再解锁音频（iOS/Safari 不允许自动播放）。
+- [ ] 5. 有静音/音量开关，并且设置能记住（localStorage）。
+- [ ] 6. 音频文件体积可控（优先 ogg/m4a，不要整段 24MB 的 wav）。
+- [ ] 7. 有正反馈强化：连击、升级、金币入袋的声音有层次，不只是同一个音。
+- [ ] 8. 失败音效不刺耳，重开有鼓励感，不劝退。
+- [ ] 9. 切到后台再回来，音频不叠加、不继续偷偷播。
+- [ ] 10. 整体音量平衡：BGM 不盖过音效，音效不炸耳。
+
+## 三、跨装置操作
+
+- [ ] 1. 触控和鼠标键盘都能玩，操作说明在游戏内看得到。
+- [ ] 2. 手指点击热区够大（至少 44×44 px），不会点空。
+- [ ] 3. 横屏/竖屏切换（或锁定）时有提示，界面不崩。
+- [ ] 4. 适配安全区（iPhone 刘海、底部横条），按钮不贴着系统手势区。
+- [ ] 5. iPhone Safari 与 Android Chrome 都真机跑过，不只是桌面浏览器。
+- [ ] 6. 低端机帧率能接受（30fps 以上），没有明显卡顿和内存暴涨。
+- [ ] 7. 切后台、接电话、锁屏回来，游戏能继续或能安全重开。
+- [ ] 8. 存档/进度能刷新后保留，不会一刷新就清零。
+- [ ] 9. 全屏体验：地址栏和工具栏尽量收起，可以加到主屏幕。
+- [ ] 10. 加载失败、资源 404 时有兜底提示，不是黑屏。
+
+## 交付前最后确认
+
+- [ ] audit_game_build 返回 ok = true（无断链、体积在上限内）。
+- [ ] package_game_zip 打出来的 zip 解压后 index.html 在根目录。
+- [ ] 真机（至少一台 iPhone、一台 Android）从头玩到一次通关或失败。
+
