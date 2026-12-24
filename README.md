@@ -20,6 +20,14 @@
 
 ## 安装
 
+已经发布在 PyPI：
+
+```bash
+pip install game-ship-guard-mcp
+```
+
+或者从源码装：
+
 ```bash
 cd game-ship-guard-mcp
 python3 -m venv .venv

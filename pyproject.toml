@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "game-ship-guard-mcp"
+version = "0.1.1"
+description = "Local MCP server that audits HTML5 game builds (broken links, size limits, junk files), packs a clean zip, and returns a commercial-quality checklist."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Buluku Dream Studio" }]
+keywords = ["mcp", "html5", "game-dev", "gamedev", "packaging", "itch.io", "poki"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Topic :: Software Development :: Build Tools",
+]
+dependencies = ["mcp>=1.9,<2"]
+
+[project.urls]
+Homepage = "https://github.com/BulukuDreamStudio/game-ship-guard-mcp"
+Repository = "https://github.com/BulukuDreamStudio/game-ship-guard-mcp"
+Issues = "https://github.com/BulukuDreamStudio/game-ship-guard-mcp/issues"
+
+[project.scripts]
+game-ship-guard-mcp = "game_ship_guard_mcp.server:main"
+
+[tool.setuptools]
+packages = ["game_ship_guard_mcp"]
